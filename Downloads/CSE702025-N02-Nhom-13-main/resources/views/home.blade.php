@@ -17,7 +17,7 @@
 
     @include('layouts.header')
 
-    <div class="header-bg">
+    <div class="header-bg" id="trangchu">
         <div class="topbar">
             <div class="topba">
                 <span>
@@ -30,10 +30,7 @@
 
             <div class="user">
                 <span>{{ Auth::user()->name }}</span>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="logout-btn">Đăng xuất</button>
-                </form>
+                
                 <div class="language-wrapper">
                     
                 </div>
@@ -68,7 +65,7 @@
                 <option value="DaLat">Đà Lạt</option>
             </select>
         </div>
-        <div class="booking-button">
+        <div class="booking-button" >
             <button type="submit">KIỂM TRA PHÒNG TRỐNG</button>
         </div>
     </div>

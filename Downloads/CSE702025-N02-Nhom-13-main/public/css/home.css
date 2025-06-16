@@ -64,7 +64,6 @@ html {
   }
   
   .language-selector::after {
-    content: "▾"; /* mũi tên xuống */
     margin-left: 5px;
     font-size: 12px;
   }
@@ -219,22 +218,29 @@ html {
   }
 }
 .booking-field select {
-  border: none;
+  border: 2px solid white;
   background-color: white;
-  font-size: 18px;
-  color: #333;
-  padding: 6px 12px;
+  font-size: 20px;            /* ✅ Đồng bộ với input */
+  color: black;               /* ✅ Màu chữ */
   border-radius: 4px;
-  width: 100%;
-  max-width: 200px;
-  text-align-last: center;
-  appearance: none;        /* Ẩn kiểu mặc định */
+  padding: 8px;
+  width: 200px;               /* ✅ Đồng bộ chiều rộng với input */
+  text-align: center;         /* Một số trình duyệt không hỗ trợ */
+  text-align-last: center;    /* ✅ Hỗ trợ tốt hơn */
+  -moz-text-align-last: center;
+
+  /* Xoá giao diện mặc định */
+  appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+
+  /* Tuỳ chọn: thêm icon dropdown nếu muốn */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 16px;
 }
+
 .slogan{
   text-align: center;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;

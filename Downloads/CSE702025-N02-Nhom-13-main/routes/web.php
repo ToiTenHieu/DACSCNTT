@@ -74,14 +74,35 @@ Route::get('/phong/family', function () {
     return view('rooms.family');
 })->name('rooms.family');
 Route::get('/admin', function () {
-    return view('admin'); // Đây là trang chính admin
+    return view('Admin'); // Đây là trang chính admin
 })->name('admin.dashboard');
 
 
 
-Route::get('/thongke', function () {
-    return view('thongke');
-})->name('thongke');
+use App\Http\Controllers\ThongKeController;
+use App\Http\Controllers\QuanlyController;
+
+Route::get('/thongke', [ThongKeController::class, 'index'])->name('thongke');
+
+
+
+// Hiển thị danh sách phòng
+Route::get('/quanly', [QuanlyController::class, 'index'])->name('quanly.index');
+
+// Form thêm phòng
+Route::get('/quanly/them', [QuanlyController::class, 'create'])->name('phong.create');
+
+// Lưu phòng mới
+Route::post('/quanly', [QuanlyController::class, 'store'])->name('phong.store');
+
+// Form sửa phòng
+Route::get('/quanly/{id}/edit', [QuanlyController::class, 'edit'])->name('phong.edit');
+
+// Cập nhật thông tin phòng
+Route::put('/quanly/{id}', [QuanlyController::class, 'update'])->name('phong.update');
+
+// Xóa phòng
+Route::delete('/quanly/{id}', [QuanlyController::class, 'destroy'])->name('phong.destroy');
 
 
 // Tạm thời cho các route menu khác:

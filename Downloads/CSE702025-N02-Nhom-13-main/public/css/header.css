@@ -44,13 +44,30 @@
     padding: 0;
   }
   
-  .menu li a {
-    text-decoration: none;
-    color: white;
+  .menu li {
+    display: flex;
+    align-items: center;
+  }
+  
+  .menu li a,
+  .menu li button {
+    font-family: inherit;
+    font-size: 18px;
     font-weight: bold;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase; /* CHỮ IN HOA ĐỀU */
+    padding: 0;
+    margin: 0;
     position: relative;
   }
   
-  .menu li a:hover {
+  .menu li a:hover,
+  .menu li button:hover {
     border-bottom: 2px solid white;
   }
+  
+  

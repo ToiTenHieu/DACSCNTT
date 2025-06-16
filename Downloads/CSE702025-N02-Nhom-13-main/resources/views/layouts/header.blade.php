@@ -14,15 +14,21 @@
         <a href= {{ route('home') }} class="logo-text">Happy </a>
     </div>
     <ul class="menu">
-        <li><a href="{{ route('home') }}">TRANG CHỦ</a></li>
+    <li><a href="{{ route('home') }}#trangchu">TRANG CHỦ</a></li>
+    <li><a href="{{ route('home') }}#about-section">VỀ CHÚNG TÔI</a></li>
+    <li><a href="{{ route('home') }}#slogan">PHÒNG NGHỈ</a></li>
+    <li><a href="{{ route('home') }}#service-section">TIN TỨC</a></li>
+    <li><a href="{{ route('home') }}#footer">LIÊN HỆ</a></li>
 
-       <li> <a href="{{ route('home') }}#about-section">VỀ CHÚNG TÔI</a></li>
+    {{-- GÓI FORM TRONG <li> --}}
+    <li>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="menu-link-button">Đăng xuất</button>
+        </form>
+    </li>
+</ul>
 
-        <li><a href="{{ route('home') }}#slogan">PHÒNG NGHỈ </a></li>
-        <li><a href="{{ route('home') }}#service-section">TIN TỨC</a></li>
-        <li><a href="{{ route('home') }}#footer">LIÊN HỆ</a></li>
-        <li><a href="#">ƯU ĐÃI</a></li>
-    </ul>
 </nav>
 
 </body>
